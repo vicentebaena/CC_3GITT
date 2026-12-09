@@ -12,7 +12,7 @@ Selector EN/ES arriba a la derecha. Inglés por defecto; la elección se recuerd
 
 El menú principal se organiza por temas:
 
-- **Figuras de mérito**: Sensibilidad (`#sensibilidad`), la pestaña que abre al entrar sin ancla.
+- **Figuras de mérito**: Sensibilidad (`#sensibilidad`), la pestaña inicial, e Intermodulación (`#intermodulacion`).
 - **PLL**: Sintetizador (`#sintetizador`), Demodulador FM (`#fm`), Costas BPSK (`#costas`) y Reloj BPSK (`#clock`).
 
 ## Sintetizador ADF4351
@@ -77,6 +77,12 @@ Laboratorio inicial, accesible también con `#sensibilidad`. La escalera de nive
 
 Pruebas: `node tests/sens-model.test.cjs`.
 
+## Intermodulación
+
+Ejemplo BLE LE 1M de intermodulación de tercer orden, con gráficas de potencia, espectro y señal tras el filtro de canal. El caso Norma BLE parte de interferentes a −50 dBm y un IIP3 de −32,5 dBm. El caso TI CC2642R usa el IIP3 equivalente al resultado de intermodulación de su hoja de datos. Ambos casos sitúan el IM3 en −85 dBm.
+
+Pruebas: `node tests/im3-model.test.cjs`.
+
 ## Modelo y límites del sintetizador
 
 Modelo lineal promediado, de segundo orden y tipo 2, con filtro PI ideal. La simulación integra mediante RK4 el error de fase en el PFD y el estado integral. Se conserva una fase incremental para evitar muestrear la portadora RF. Se reajustan las ganancias del filtro al modificar N, K_VCO, f_n o zeta para conservar la dinámica seleccionada.
@@ -104,6 +110,7 @@ Fuente: [hoja de datos ADF4351](https://www.analog.com/media/en/technical-docume
 - `app/clock-model.js`: filtros RRC, detector por transiciones, filtro PI y VCO del PLL clásico.
 - `app/clock-main.js`: controles y gráficos de recuperación de reloj.
 - `app/sens-model.js` y `app/sens-main.js`: modelo, controles y gráfico de Sensibilidad.
+- `app/im3-model.js` y `app/im3-main.js`: modelo, controles y gráficas de Intermodulación.
 - `app/labs.js`: navegación entre laboratorios y pestañas de PLL.
 - `app/i18n.js` y `app/translations.js`: selector y catálogo ES/EN sin servicios externos.
 - `tests/model.test.cjs`: comprobaciones del modelo (`node tests/model.test.cjs`).

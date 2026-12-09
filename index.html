@@ -120,6 +120,7 @@
 <div id="meritLab" role="tabpanel" aria-labelledby="meritMenu">
 <nav class="lab-tabs lab-subtabs" role="tablist" aria-label="Pestañas de Figuras de mérito">
   <button class="tab active" id="sensTab" role="tab" aria-controls="sensLab" aria-selected="true" data-lab="sens">Sensibilidad</button>
+  <button class="tab" id="im3Tab" role="tab" aria-controls="im3Lab" aria-selected="false" tabindex="-1" data-lab="im3">Intermodulación</button>
 </nav>
 <section id="sensLab" class="lab-panel" role="tabpanel" aria-labelledby="sensTab">
   <div class="hero-grid sens-grid">
@@ -162,5 +163,52 @@
     </article>
   </section>
 </section>
+<section id="im3Lab" class="lab-panel" role="tabpanel" aria-labelledby="im3Tab" hidden>
+  <div class="hero-grid im3-grid">
+    <div class="im3-column">
+      <section class="panel stage">
+        <div class="stage-header"><h2>Intermodulación de tercer orden</h2></div>
+        <canvas id="im3Transfer" class="im3-plot" role="img" aria-label="Potencia de salida referida a la entrada, punto IIP3 y zona de compresión"></canvas>
+      </section>
+      <aside class="panel controls">
+        <div class="section-title"><h2>Parámetros</h2><span>BLE · LE 1M</span></div>
+        <div class="control sens-step"><span>P<sub>int</sub></span><button type="button" data-im3-step="pint" data-direction="-1" aria-label="Reducir potencia de los interferentes">−</button><output id="im3Pint"></output><button type="button" data-im3-step="pint" data-direction="1" aria-label="Aumentar potencia de los interferentes">+</button></div>
+        <div class="control sens-step"><span>IIP3</span><button type="button" data-im3-step="iip3" data-direction="-1" aria-label="Reducir IIP3">−</button><output id="im3Iip3"></output><button type="button" data-im3-step="iip3" data-direction="1" aria-label="Aumentar IIP3">+</button></div>
+        <div class="pair"><button type="button" class="secondary" id="im3Ble">Norma BLE</button><button type="button" class="secondary" id="im3Chip">TI CC2642R</button></div>
+        <dl class="sens-readings">
+          <div><dt>P<sub>IM3</sub></dt><dd id="im3Power"></dd></div>
+          <div><dt>Límite</dt><dd id="im3Limit"></dd></div>
+          <div class="sens-highlight" id="im3MarginReading"><dt>Margen</dt><dd id="im3Margin"></dd></div>
+        </dl>
+        <p class="notice sens-notice" id="im3Notice" role="status"></p>
+      </aside>
+    </div>
+    <div class="im3-column">
+      <section class="panel stage">
+        <div class="stage-header"><h2>Espectro referido a la entrada</h2></div>
+        <canvas id="im3Spectrum" class="im3-plot" role="img" aria-label="Espectro de la señal deseada, los interferentes y los productos IM3"></canvas>
+      </section>
+      <section class="panel stage">
+        <div class="stage-header"><h2>Señal tras el filtro de canal</h2></div>
+        <canvas id="im3Time" class="im3-plot" role="img" aria-label="Comparación temporal de la señal ideal y la recibida"></canvas>
+      </section>
+    </div>
+  </div>
+  <section class="analysis-grid">
+    <article class="panel explanation">
+      <h2>Intermodulación de tercer orden</h2>
+      <p><span>Dos interferentes en</span> f<sub>1</sub> <span>y</span> f<sub>2</sub> <span>crean, en las no linealidades del receptor, productos en</span> 2f<sub>1</sub> − f<sub>2</sub> <span>y</span> 2f<sub>2</sub> − f<sub>1</sub>. <span>Si uno cae en nuestro canal, ningún filtro lo quita: tiene que quedar CCRR por debajo de la señal.</span> <span>Referido a la entrada,</span> P<sub>IM3</sub> = 3·P<sub>int</sub> − 2·IIP3, <span>así que cada dB de interferente sube 3 dB el IM3 y cada dB de IIP3 lo baja 2 dB.</span></p>
+    </article>
+    <article class="panel explanation">
+      <h2>Prueba en clase</h2>
+      <ol>
+        <li><span>Con Norma BLE, sube</span> P<sub>int</sub> <span>1 dB: el IM3 sube 3 dB y supera el límite.</span></li>
+        <li>Recupera el límite subiendo el IIP3: ¿cuántos dB hacen falta? (1,5 dB por cada dB de interferente).</li>
+        <li>Pulsa TI CC2642R: aguanta 8 dB más de interferente con 12 dB más de IIP3.</li>
+        <li>Fíjate en la señal temporal: en el límite casi coincide con la ideal; 10 dB por encima, el rizado es claro.</li>
+      </ol>
+    </article>
+  </section>
+</section>
 </div>
-</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/labs.js"></script></body></html>
+</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/labs.js"></script></body></html>

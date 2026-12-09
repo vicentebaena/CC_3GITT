@@ -3,6 +3,7 @@
 const byId=id=>document.getElementById(id);
 const labs={
  sens:{hash:'#sensibilidad',intro:'Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)',render:()=>window.SensLab.render(),onEnter:()=>window.SensLab.reset()},
+ im3:{hash:'#intermodulacion',intro:'Intermodulación de tercer orden · ejemplo BLE',render:()=>window.IM3Lab.render(),onEnter:()=>window.IM3Lab.reset()},
  synth:{hash:'#sintetizador',intro:'Sintetizador de frecuencia · ejemplo ADF4351',render:()=>window.SynthLab.render()},
  fm:{hash:'#fm',intro:'Demodulación FM · seguimiento y recuperación del mensaje',render:()=>window.FMLab.render()},
  costas:{hash:'#costas',intro:'Recuperación de portadora BPSK · lazo de Costas',render:()=>window.CostasLab.render()},

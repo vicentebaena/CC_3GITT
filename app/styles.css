@@ -33,3 +33,15 @@
 .sens-notice.sens-fail{color:var(--coral);border-color:var(--coral);background:#ff6b5f09}
 #sensLab ol{margin:0;padding-left:1.35rem}
 @media(max-width:850px){.sens-grid{grid-template-columns:minmax(0,1fr)}}
+
+.im3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.im3-column{display:grid;gap:18px;min-width:0}
+#im3Lab .controls{grid-template-columns:minmax(0,1fr)}
+#im3Lab .sens-step>span{display:block}
+.im3-plot{width:100%;min-width:0;height:clamp(300px,30vw,420px);margin-top:12px;border-radius:6px}
+#im3Time{height:clamp(240px,24vw,340px)}
+#im3Lab .im3-negative{color:#dc7896}
+#im3Notice[data-status=compression]{color:var(--amber);border-color:var(--amber);background:#ffc85709}
+#im3Notice[data-status=fail]{color:#dc7896;border-color:#dc7896;background:#dc78960e}
+#im3Lab ol{margin:0;padding-left:1.35rem}
+@media(max-width:800px){.im3-grid{grid-template-columns:minmax(0,1fr)}}

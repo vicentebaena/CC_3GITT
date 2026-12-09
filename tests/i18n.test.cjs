@@ -4,6 +4,7 @@ assert.equal(translate('CC 3GITT · Laboratorio CC','en'),'CC 3GITT · CC Lab');
 assert.equal(translate('Laboratorio CC','en'),'CC Lab');
 assert.equal(translate('Laboratorios CC','en'),'CC laboratories');
 assert.equal(translate('Sensibilidad','en'),'Sensitivity');
+assert.equal(translate('Intermodulación','en'),'Intermodulation');
 assert.equal(translate('Figuras de mérito','en'),'Figures of merit');
 assert.equal(translate('Pestañas de Figuras de mérito','en'),'Figures of merit tabs');
 for(const [spanish,english] of Object.entries(catalog)){
