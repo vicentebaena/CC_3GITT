@@ -1,6 +1,18 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CC 3GITT · Laboratorio PLL</title><link rel="stylesheet" href="app/styles.css"></head>
-<body><main class="workspace"><header class="topbar"><div><p class="course">Circuitos de comunicaciones · 3.º GITT</p><h1>Laboratorio PLL</h1><p class="intro" id="labIntro">Sintetizador de frecuencia · ejemplo ADF4351</p></div><div class="header-actions"><label class="language-control"><span>Idioma</span><select id="languageSelect" aria-label="Idioma de la interfaz"><option value="en" selected>EN · English</option><option value="es">ES · Español</option></select></label><nav class="lab-tabs" role="tablist" aria-label="Laboratorios PLL"><button class="tab active" id="synthTab" role="tab" aria-controls="synthLab" aria-selected="true" data-lab="synth">Sintetizador</button><button class="tab" id="fmTab" role="tab" aria-controls="fmLab" aria-selected="false" data-lab="fm">Demodulador FM</button><button class="tab" id="costasTab" role="tab" aria-controls="costasLab" aria-selected="false" data-lab="costas">Costas BPSK</button><button class="tab" id="clockTab" role="tab" aria-controls="clockLab" aria-selected="false" data-lab="clock">Reloj BPSK</button></nav></div></header>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CC 3GITT · Laboratorio CC</title><link rel="stylesheet" href="app/styles.css"></head>
+<body><main class="workspace">
+<header class="topbar">
+  <div><p class="course">Circuitos de comunicaciones · 3.º GITT</p><h1>Laboratorio CC</h1><p class="intro" id="labIntro">Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)</p></div>
+  <div class="header-actions">
+    <label class="language-control"><span>Idioma</span><select id="languageSelect" aria-label="Idioma de la interfaz"><option value="en" selected>EN · English</option><option value="es">ES · Español</option></select></label>
+    <nav class="lab-tabs" aria-label="Laboratorios CC">
+      <a class="tab active" id="sensTab" href="#sensibilidad" aria-controls="sensLab" aria-current="location">Sensibilidad</a>
+      <a class="tab" id="pllMenu" href="#sintetizador" aria-controls="pllLab">PLL</a>
+    </nav>
+  </div>
+</header>
+<div id="pllLab" hidden>
+<nav class="lab-tabs pll-tabs" role="tablist" aria-label="Pestañas de PLL"><button class="tab active" id="synthTab" role="tab" aria-controls="synthLab" aria-selected="true" data-lab="synth">Sintetizador</button><button class="tab" id="fmTab" role="tab" aria-controls="fmLab" aria-selected="false" data-lab="fm">Demodulador FM</button><button class="tab" id="costasTab" role="tab" aria-controls="costasLab" aria-selected="false" data-lab="costas">Costas BPSK</button><button class="tab" id="clockTab" role="tab" aria-controls="clockLab" aria-selected="false" data-lab="clock">Reloj BPSK</button></nav>
 <section id="synthLab" class="lab-panel" role="tabpanel" aria-labelledby="synthTab">
 <div class="hero-grid"><aside class="panel controls"><div class="section-title"><h2>Parámetros</h2><span>Modelo tipo 2</span></div>
 <label class="control" data-help="preset"><span>Ejemplo preparado</span><select id="preset"><option value="fractional">Fraccional · PFD 25 MHz</option><option value="integer">Entero · PFD 1 MHz</option></select></label>
@@ -104,4 +116,46 @@
 <footer><p>Modelo funcional de PLL clásico de reloj con limitador, detector de transiciones, comparador de fase ideal, filtro PI y VCO. Ambas polaridades de transición excitan el detector. Se emiten pulsos firmados de anchura proporcional al desfase temporal y se integra su área real. El VCO integra su frecuencia y genera los flancos de reloj; los descendentes disparan las decisiones.</p><p>La señal BPSK demodulada usa filtros RRC de 8 símbolos y 16 muestras/símbolo, con ruido antes del receptor. El PLL se resuelve con 64 pasos por T y conserva el área de pulsos más estrechos que un paso. El comparador se rearma tras T/4. Los parámetros fₙ y ζ suponen una densidad media de transiciones de 0,5. El VCO está limitado a 0,5–1,5 Rₛ y el integrador a ±0,25 Rₛ de corrección.</p><p>La referencia ideal sólo se utiliza para gráficos y métricas. La BER usa muestras de la segunda mitad de la ventana; el error temporal usa el último cuarto. No se simulan recuperación de portadora, sincronización de trama ni circuitos a nivel de transistor.</p><p>Vicente Baena · Universidad de Sevilla · Código MIT / contenido CC BY 4.0</p></footer>
 </section>
 
-</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/labs.js"></script></body></html>
+</div>
+<section id="sensLab" class="lab-panel" aria-labelledby="sensTab">
+  <div class="hero-grid sens-grid">
+    <section class="panel stage">
+      <div class="stage-header"><h2>La escalera de la sensibilidad</h2></div>
+      <canvas id="sensPlot" width="640" height="460" role="img" aria-label="Niveles de potencia y sensibilidad exigida por NorDig"></canvas>
+    </section>
+    <aside class="panel controls">
+      <div class="section-title"><h2>Parámetros</h2><span>DVB-T2 · NorDig</span></div>
+      <div class="control sens-step"><span>B</span><button type="button" data-sens-step="bandwidth" data-direction="-1" aria-label="Reducir B">−</button><output id="sensBandwidth"></output><button type="button" data-sens-step="bandwidth" data-direction="1" aria-label="Aumentar B">+</button></div>
+      <div class="control sens-step"><span>Modulación</span><button type="button" data-sens-step="modulation" data-direction="-1" aria-label="Modulación anterior">−</button><output id="sensModulation"></output><button type="button" data-sens-step="modulation" data-direction="1" aria-label="Modulación siguiente">+</button></div>
+      <div class="control sens-step"><span>NF</span><button type="button" data-sens-step="nf" data-direction="-1" aria-label="Reducir NF">−</button><output id="sensNf"></output><button type="button" data-sens-step="nf" data-direction="1" aria-label="Aumentar NF">+</button></div>
+      <div class="pair"><button type="button" class="secondary" id="sensNordig">Caso NorDig</button><button type="button" class="secondary" id="sensChip">IC Si2151</button></div>
+      <dl class="sens-readings">
+        <div><dt><span>Ruido térmico</span> kT<sub>0</sub>B</dt><dd id="sensThermal"></dd></div>
+        <div><dt>Suelo de ruido (MDS)</dt><dd id="sensFloor"></dd></div>
+        <div><dt>SNR<sub>min</sub></dt><dd id="sensSnr"></dd></div>
+        <div class="sens-highlight"><dt><span>Sensibilidad</span> S<sub>min</sub></dt><dd id="sensMinimum"></dd></div>
+        <div><dt>Exigida por NorDig</dt><dd id="sensRequired"></dd></div>
+        <div class="sens-highlight"><dt>Margen</dt><dd id="sensMargin"></dd></div>
+      </dl>
+      <small>SNR<sub>min</sub><span> de NorDig en canal gaussiano, con el código corrector de errores de tasa 1/2. La variación de B es solo ilustrativa: la norma solo admite algunos anchos de banda.</span></small>
+      <p class="notice sens-notice" id="sensNotice" role="status"><span id="sensPass"><span>Cumple NorDig. La modulación y B mueven a la vez</span> S<sub>min</sub> <span>y la exigida: el margen solo depende de la NF.</span></span><span id="sensFail" hidden>No cumple NorDig: con NF &gt; 6 dB la sensibilidad queda por encima de la exigida.</span></p>
+    </aside>
+  </div>
+  <section class="analysis-grid">
+    <article class="panel explanation">
+      <h2>La escalera de la sensibilidad</h2>
+      <p><span>En dB, la sensibilidad se calcula sumando: al ruido térmico</span> kT<sub>0</sub>B <span>se suma lo que añade el receptor (NF) y lo que pide el demodulador</span> (SNR<sub>min</sub>). <span>La norma NorDig fija la sensibilidad exigida suponiendo NF = 6 dB.</span></p>
+      <div class="formula">S<sub>min</sub> = −174 dBm + 10·log<sub>10</sub>(B / 1 Hz) + NF + SNR<sub>min</sub></div>
+    </article>
+    <article class="panel explanation">
+      <h2>Prueba en clase</h2>
+      <ol>
+        <li>Con el caso NorDig, pulsa IC Si2151: ¿cuánto margen tienes?</li>
+        <li>Cambia la modulación de QPSK a 256-QAM: ¿por qué no cambia el margen?</li>
+        <li>Multiplica B casi por 10 (de 1 a 10 MHz): ¿cuántos dB suben los tres niveles?</li>
+        <li>¿Qué NF máxima admite NorDig?</li>
+      </ol>
+    </article>
+  </section>
+</section>
+</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/labs.js"></script></body></html>

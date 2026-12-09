@@ -1,5 +1,9 @@
 const assert=require('node:assert/strict');
 const {translate,catalog}=require('../app/i18n.js');
+assert.equal(translate('CC 3GITT · Laboratorio CC','en'),'CC 3GITT · CC Lab');
+assert.equal(translate('Laboratorio CC','en'),'CC Lab');
+assert.equal(translate('Laboratorios CC','en'),'CC laboratories');
+assert.equal(translate('Sensibilidad','en'),'Sensitivity');
 for(const [spanish,english] of Object.entries(catalog)){
  assert.equal(translate(spanish,'en'),english);
  assert.equal(translate(spanish,'es'),spanish);

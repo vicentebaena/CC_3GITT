@@ -1,4 +1,4 @@
-# CC 3GITT · Laboratorio PLL
+# CC 3GITT · Laboratorio CC
 
 Aplicación docente para Circuitos de Comunicaciones, Grado en Ingeniería de las Tecnologías de Telecomunicación. Autor: Vicente Baena Lecuyer, Universidad de Sevilla.
 
@@ -9,6 +9,8 @@ Abrir `index.html` en un navegador. No requiere instalación, servidor, conexió
 ## Idioma
 
 Selector EN/ES arriba a la derecha. Inglés por defecto; la elección se recuerda localmente. Controles, ayudas, advertencias, accesibilidad y textos de las gráficas cambian sin reiniciar los modelos ni alterar parámetros. Las traducciones se incluyen en la app y funcionan sin conexión.
+
+El menú principal abre por defecto en **Sensibilidad**. A la derecha está **PLL**, con sus cuatro pestañas.
 
 ## Sintetizador ADF4351
 
@@ -66,6 +68,12 @@ Para una densidad nominal rho = 0.5 transiciones/bit: Kp = 2*zeta*omega_n/rho, K
 
 El modelo limita la frecuencia del VCO a [0.5,1.5] R_s y la corrección integral a +/-0.25 R_s, e informa si alcanza límites. La BER compara los índices de bits originales con muestras tomadas durante la segunda mitad de la ventana; las métricas temporales usan el último cuarto. El ojo se pliega módulo T y no identifica desplazamientos enteros de bit. No se simulan adquisición de portadora, sincronización de trama ni compuertas a nivel de transistor. Pruebas: `node tests/clock-model.test.cjs`.
 
+## Sensibilidad
+
+Laboratorio inicial, accesible también con `#sensibilidad`. La escalera de niveles muestra cómo el ancho de banda, la modulación y la figura de ruido determinan la sensibilidad del receptor DVB-T2. El caso NorDig usa 7,77 MHz, 256-QAM y NF = 6 dB, con una sensibilidad de −82,1 dBm. El ajuste IC Si2151 usa NF = 3,2 dB y da un margen de 2,8 dB.
+
+Pruebas: `node tests/sens-model.test.cjs`.
+
 ## Modelo y límites del sintetizador
 
 Modelo lineal promediado, de segundo orden y tipo 2, con filtro PI ideal. La simulación integra mediante RK4 el error de fase en el PFD y el estado integral. Se conserva una fase incremental para evitar muestrear la portadora RF. Se reajustan las ganancias del filtro al modificar N, K_VCO, f_n o zeta para conservar la dinámica seleccionada.
@@ -92,7 +100,8 @@ Fuente: [hoja de datos ADF4351](https://www.analog.com/media/en/technical-docume
 - `app/costas-main.js`: controles y gráficos de recuperación de portadora.
 - `app/clock-model.js`: filtros RRC, detector por transiciones, filtro PI y VCO del PLL clásico.
 - `app/clock-main.js`: controles y gráficos de recuperación de reloj.
-- `app/labs.js`: navegación entre los cuatro laboratorios.
+- `app/sens-model.js` y `app/sens-main.js`: modelo, controles y gráfico de Sensibilidad.
+- `app/labs.js`: navegación entre laboratorios y pestañas de PLL.
 - `app/i18n.js` y `app/translations.js`: selector y catálogo ES/EN sin servicios externos.
 - `tests/model.test.cjs`: comprobaciones del modelo (`node tests/model.test.cjs`).
 

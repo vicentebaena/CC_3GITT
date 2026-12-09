@@ -20,7 +20,7 @@ function updateAttributes(el){if(el.tagName==='OPTION'&&el.closest('#languageSel
 function apply(node){if(node.nodeType===Node.TEXT_NODE){updateText(node);return;}if(node.nodeType!==Node.ELEMENT_NODE)return;updateAttributes(node);const walker=document.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let child;while((child=walker.nextNode())){if(child.nodeType===Node.TEXT_NODE)updateText(child);else updateAttributes(child);}}
 const observer=new MutationObserver(mutations=>{observer.disconnect();try{for(const m of mutations){if(m.type==='characterData')updateText(m.target);else if(m.type==='attributes')updateAttributes(m.target);else for(const node of m.addedNodes)apply(node);}}finally{observer.observe(document.body,options);}});
 function setLanguage(next){language=next==='es'?'es':'en';try{localStorage.setItem('cc3gitt-language',language);}catch{}
- document.documentElement.lang=language;document.title=translate('CC 3GITT · Laboratorio PLL',language);const select=document.getElementById('languageSelect');if(select)select.value=language;
+ document.documentElement.lang=language;document.title=translate('CC 3GITT · Laboratorio CC',language);const select=document.getElementById('languageSelect');if(select)select.value=language;
  observer.disconnect();apply(document.body);observer.observe(document.body,options);window.dispatchEvent(new CustomEvent('app-language-change',{detail:{language}}));
 }
 root.I18n={t:value=>translate(value,language),setLanguage,get language(){return language;}};

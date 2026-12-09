@@ -48,7 +48,7 @@ https://creativecommons.org/licenses/by/4.0/
 Suggested attribution:
 
 ```text
-CC 3GITT Laboratorio PLL by Vicente Baena,
+CC 3GITT Laboratorio CC by Vicente Baena,
 licensed under CC BY 4.0.
 https://github.com/vicentebaena/CC_3GITT
 ```
