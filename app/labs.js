@@ -1,58 +1,90 @@
 'use strict';
 (function(){
-const buttons=[...document.querySelectorAll('#pllLab [data-lab]')];
-const pllPanel=document.getElementById('pllLab');
-const sensPanel=document.getElementById('sensLab');
-const pllMenu=document.getElementById('pllMenu');
-const sensMenu=document.getElementById('sensTab');
+const byId=id=>document.getElementById(id);
 const labs={
- synth:{id:'synthLab',hash:'#sintetizador',intro:'Sintetizador de frecuencia · ejemplo ADF4351',render:()=>window.SynthLab.render()},
- fm:{id:'fmLab',hash:'#fm',intro:'Demodulación FM · seguimiento y recuperación del mensaje',render:()=>window.FMLab.render()},
- costas:{id:'costasLab',hash:'#costas',intro:'Recuperación de portadora BPSK · lazo de Costas',render:()=>window.CostasLab.render()},
- clock:{id:'clockLab',hash:'#clock',intro:'Recuperación de reloj BPSK · PLL clásico',render:()=>window.ClockLab.render()}
+ sens:{hash:'#sensibilidad',intro:'Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)',render:()=>window.SensLab.render(),onEnter:()=>window.SensLab.reset()},
+ synth:{hash:'#sintetizador',intro:'Sintetizador de frecuencia · ejemplo ADF4351',render:()=>window.SynthLab.render()},
+ fm:{hash:'#fm',intro:'Demodulación FM · seguimiento y recuperación del mensaje',render:()=>window.FMLab.render()},
+ costas:{hash:'#costas',intro:'Recuperación de portadora BPSK · lazo de Costas',render:()=>window.CostasLab.render()},
+ clock:{hash:'#clock',intro:'Recuperación de reloj BPSK · PLL clásico',render:()=>window.ClockLab.render()}
 };
-const sensitivity={
- intro:'Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)',
- render:()=>window.SensLab.render()
-};
-let lastPll='synth';
-function markMenu(active,inactive){
- active.classList.add('active');
- active.setAttribute('aria-current','location');
- inactive.classList.remove('active');
- inactive.removeAttribute('aria-current');
+
+function controlledPanel(tab){
+ return byId(tab.getAttribute('aria-controls'));
 }
-function activate(name){
- lastPll=name;
- pllPanel.hidden=false;
- sensPanel.hidden=true;
- pllMenu.href=labs[name].hash;
- markMenu(pllMenu,sensMenu);
- Object.entries(labs).forEach(([key,lab])=>{document.getElementById(lab.id).hidden=key!==name;});
- buttons.forEach(b=>{const selected=b.dataset.lab===name;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});
- document.getElementById('labIntro').textContent=labs[name].intro;window.SynthLab.pause();labs[name].render();
-}
-function activateSensitivity(){
- const entering=sensPanel.hidden;
- pllPanel.hidden=true;
- sensPanel.hidden=false;
- markMenu(sensMenu,pllMenu);
- document.getElementById('labIntro').textContent=sensitivity.intro;
- window.SynthLab.pause();
- if(entering)window.SensLab.reset();
- else sensitivity.render();
-}
-function select(name){activate(name);history.replaceState(null,'',labs[name].hash);}
-buttons.forEach((b,index)=>{b.addEventListener('click',()=>select(b.dataset.lab));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(index+1)%buttons.length;else if(e.key==='ArrowLeft')next=(index+buttons.length-1)%buttons.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=buttons.length-1;else return;e.preventDefault();select(buttons[next].dataset.lab);buttons[next].focus();});});
-window.addEventListener('app-language-change',()=>{
- if(sensPanel.hidden)labs[lastPll].render();
- else sensitivity.render();
+
+const groupTabs=[...byId('labGroups').querySelectorAll('[role=tab]')];
+const groups=groupTabs.map(tab=>{
+ const panel=controlledPanel(tab);
+ return {tab,panel,subtabs:[...panel.querySelectorAll('[data-lab]')]};
 });
+let activeName;
+
+function setSelected(tab,selected){
+ tab.classList.toggle('active',selected);
+ tab.setAttribute('aria-selected',String(selected));
+ tab.tabIndex=selected?0:-1;
+}
+
+function activate(name){
+ const lab=labs[name];
+ for(const {tab,panel,subtabs} of groups){
+  const selectedTab=subtabs.find(subtab=>subtab.dataset.lab===name);
+  setSelected(tab,Boolean(selectedTab));
+  panel.hidden=!selectedTab;
+  if(!selectedTab)continue;
+  tab.href=lab.hash;
+  for(const subtab of subtabs){
+   const selected=subtab===selectedTab;
+   setSelected(subtab,selected);
+   controlledPanel(subtab).hidden=!selected;
+  }
+ }
+ byId('labIntro').textContent=lab.intro;
+ window.SynthLab.pause();
+ const entering=activeName!==undefined&&activeName!==name;
+ activeName=name;
+ if(entering&&lab.onEnter)lab.onEnter();
+ else lab.render();
+}
+
+function bindTabKeys(tabs){
+ tabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{
+  let next;
+  switch(event.key){
+   case 'ArrowRight': next=(index+1)%tabs.length;break;
+   case 'ArrowLeft': next=(index+tabs.length-1)%tabs.length;break;
+   case 'Home': next=0;break;
+   case 'End': next=tabs.length-1;break;
+   case ' ':
+    if(tab.tagName!=='A')return;
+    next=index;
+    break;
+   default: return;
+  }
+  event.preventDefault();
+  tabs[next].focus();
+  tabs[next].click();
+ }));
+}
+
+bindTabKeys(groupTabs);
+for(const {subtabs} of groups){
+ bindTabKeys(subtabs);
+ for(const subtab of subtabs){
+  subtab.addEventListener('click',()=>{
+   const name=subtab.dataset.lab;
+   activate(name);
+   history.replaceState(null,'',labs[name].hash);
+  });
+ }
+}
+
 function activateFromHash(){
- const pllTab=Object.keys(labs).find(key=>labs[key].hash===location.hash);
- if(pllTab)activate(pllTab);
- else activateSensitivity();
+ const name=Object.keys(labs).find(key=>labs[key].hash===location.hash);
+ activate(name||'sens');
 }
 window.addEventListener('hashchange',activateFromHash);
+window.addEventListener('app-language-change',()=>labs[activeName].render());
 activateFromHash();
 })();

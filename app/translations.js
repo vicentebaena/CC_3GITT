@@ -14,6 +14,8 @@ const catalog={
   "Sintetizador de frecuencia · ejemplo ADF4351": "Frequency synthesizer · ADF4351 example",
   "Laboratorios CC": "CC laboratories",
   "Pestañas de PLL": "PLL tabs",
+  "Figuras de mérito": "Figures of merit",
+  "Pestañas de Figuras de mérito": "Figures of merit tabs",
   "Sensibilidad": "Sensitivity",
   "Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)": "Receiver sensitivity · DVB-T2 example (NorDig)",
   "La escalera de la sensibilidad": "The sensitivity staircase",

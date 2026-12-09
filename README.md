@@ -10,7 +10,10 @@ Abrir `index.html` en un navegador. No requiere instalación, servidor, conexió
 
 Selector EN/ES arriba a la derecha. Inglés por defecto; la elección se recuerda localmente. Controles, ayudas, advertencias, accesibilidad y textos de las gráficas cambian sin reiniciar los modelos ni alterar parámetros. Las traducciones se incluyen en la app y funcionan sin conexión.
 
-El menú principal abre por defecto en **Sensibilidad**. A la derecha está **PLL**, con sus cuatro pestañas.
+El menú principal se organiza por temas:
+
+- **Figuras de mérito**: Sensibilidad (`#sensibilidad`), la pestaña que abre al entrar sin ancla.
+- **PLL**: Sintetizador (`#sintetizador`), Demodulador FM (`#fm`), Costas BPSK (`#costas`) y Reloj BPSK (`#clock`).
 
 ## Sintetizador ADF4351
 

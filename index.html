@@ -5,14 +5,14 @@
   <div><p class="course">Circuitos de comunicaciones · 3.º GITT</p><h1>Laboratorio CC</h1><p class="intro" id="labIntro">Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)</p></div>
   <div class="header-actions">
     <label class="language-control"><span>Idioma</span><select id="languageSelect" aria-label="Idioma de la interfaz"><option value="en" selected>EN · English</option><option value="es">ES · Español</option></select></label>
-    <nav class="lab-tabs" aria-label="Laboratorios CC">
-      <a class="tab active" id="sensTab" href="#sensibilidad" aria-controls="sensLab" aria-current="location">Sensibilidad</a>
-      <a class="tab" id="pllMenu" href="#sintetizador" aria-controls="pllLab">PLL</a>
+    <nav class="lab-tabs" id="labGroups" role="tablist" aria-label="Laboratorios CC">
+      <a class="tab active" id="meritMenu" href="#sensibilidad" role="tab" aria-controls="meritLab" aria-selected="true">Figuras de mérito</a>
+      <a class="tab" id="pllMenu" href="#sintetizador" role="tab" aria-controls="pllLab" aria-selected="false" tabindex="-1">PLL</a>
     </nav>
   </div>
 </header>
-<div id="pllLab" hidden>
-<nav class="lab-tabs pll-tabs" role="tablist" aria-label="Pestañas de PLL"><button class="tab active" id="synthTab" role="tab" aria-controls="synthLab" aria-selected="true" data-lab="synth">Sintetizador</button><button class="tab" id="fmTab" role="tab" aria-controls="fmLab" aria-selected="false" data-lab="fm">Demodulador FM</button><button class="tab" id="costasTab" role="tab" aria-controls="costasLab" aria-selected="false" data-lab="costas">Costas BPSK</button><button class="tab" id="clockTab" role="tab" aria-controls="clockLab" aria-selected="false" data-lab="clock">Reloj BPSK</button></nav>
+<div id="pllLab" role="tabpanel" aria-labelledby="pllMenu" hidden>
+<nav class="lab-tabs lab-subtabs" role="tablist" aria-label="Pestañas de PLL"><button class="tab active" id="synthTab" role="tab" aria-controls="synthLab" aria-selected="true" data-lab="synth">Sintetizador</button><button class="tab" id="fmTab" role="tab" aria-controls="fmLab" aria-selected="false" data-lab="fm">Demodulador FM</button><button class="tab" id="costasTab" role="tab" aria-controls="costasLab" aria-selected="false" data-lab="costas">Costas BPSK</button><button class="tab" id="clockTab" role="tab" aria-controls="clockLab" aria-selected="false" data-lab="clock">Reloj BPSK</button></nav>
 <section id="synthLab" class="lab-panel" role="tabpanel" aria-labelledby="synthTab">
 <div class="hero-grid"><aside class="panel controls"><div class="section-title"><h2>Parámetros</h2><span>Modelo tipo 2</span></div>
 <label class="control" data-help="preset"><span>Ejemplo preparado</span><select id="preset"><option value="fractional">Fraccional · PFD 25 MHz</option><option value="integer">Entero · PFD 1 MHz</option></select></label>
@@ -117,7 +117,11 @@
 </section>
 
 </div>
-<section id="sensLab" class="lab-panel" aria-labelledby="sensTab">
+<div id="meritLab" role="tabpanel" aria-labelledby="meritMenu">
+<nav class="lab-tabs lab-subtabs" role="tablist" aria-label="Pestañas de Figuras de mérito">
+  <button class="tab active" id="sensTab" role="tab" aria-controls="sensLab" aria-selected="true" data-lab="sens">Sensibilidad</button>
+</nav>
+<section id="sensLab" class="lab-panel" role="tabpanel" aria-labelledby="sensTab">
   <div class="hero-grid sens-grid">
     <section class="panel stage">
       <div class="stage-header"><h2>La escalera de la sensibilidad</h2></div>
@@ -158,4 +162,5 @@
     </article>
   </section>
 </section>
+</div>
 </main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/labs.js"></script></body></html>

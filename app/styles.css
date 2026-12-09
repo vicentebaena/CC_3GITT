@@ -17,7 +17,7 @@
 
 .lab-tabs a.tab{text-decoration:none;border:1px solid var(--line);border-radius:6px}
 .lab-tabs a.tab:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.pll-tabs{width:fit-content;margin-bottom:18px}
+.lab-subtabs{width:fit-content;margin-bottom:18px}
 .sens-grid{grid-template-columns:minmax(0,1fr) minmax(320px,365px)}
 #sensLab .controls{grid-template-columns:minmax(0,1fr)}
 #sensPlot{width:100%;min-width:0;height:clamp(360px,42vw,540px);margin-top:12px;border-radius:6px}
