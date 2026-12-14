@@ -123,14 +123,21 @@ function drawRF(result){
  line(ctx,[[x(params.fRF),bottom],[x(params.fRF),y(0)]],palette.cyan,3);
  line(ctx,[[x(result.fIM),bottom],[x(result.fIM),y(model.pIm)]],palette.maroon,3);
  const lo=x(result.fLO1);
- const arrow=[[lo,y(26)],[lo,y(9)],[lo-4,y(14)],[lo,y(9)],[lo+4,y(14)]];
+ const loTip=y(26);
+ const arrow=[[lo,bottom],[lo,loTip],[lo-4,loTip+6],[lo,loTip],[lo+4,loTip+6]];
  line(ctx,arrow,palette.ink,3.8);
  line(ctx,arrow,palette.black,2);
  ctx.restore();
  label(ctx,'FM band',(x(bandLow)+x(bandHigh))/2,y(-67),{align:'center',size:11,backdrop:true});
- label(ctx,params.tuned?'IR filter (tuned)':'IR filter (fixed)',right,14,{align:'right',color:palette.maroon,size:11});
+ // Anchor the caption on the lower-frequency skirt, also for shallow filters.
+ const captionLevel=-Math.min(25,model.attenuation(40,params)*.65);
+ const [filterX,filterY]=curve.find(point=>point[1]<=y(captionLevel));
+ const captionOnLeft=filterX-left>90;
+ label(ctx,params.tuned?'IR filter (tuned)':'IR filter (fixed)',filterX+(captionOnLeft?-4:4),filterY-12,{
+  align:captionOnLeft?'right':'left',color:palette.maroon,size:11,backdrop:true
+ });
  label(ctx,'image',x(result.fIM),y(model.pIm)-9,{align:'center',color:palette.maroon,backdrop:true});
- label(ctx,'LO1',lo,y(26)-9,{align:'center',backdrop:true});
+ label(ctx,'LO1',lo,loTip-9,{align:'center',backdrop:true});
  label(ctx,'wanted',x(params.fRF),y(0)-9,{align:'center',color:palette.cyan,backdrop:true});
  const measureRow=bottom+31;
  const short=x(params.fRF)-lo<32;

@@ -57,7 +57,7 @@ const catalog={
   "108 MHz y sube el orden del filtro fijo hasta 12: ¿lo consigues?": "108 MHz and raise the fixed filter order to 12. Does it meet the requirement?",
   "Cambia a filtro sintonizado y vuelve a recorrer la banda.": "Switch to the tuned filter and sweep the band again.",
   "Vuelve al filtro fijo y pulsa": "Switch back to the fixed filter and select",
-  "20 MHz: ¿qué cuesta una IF más alta? (el filtro de canal en la IF, siguiente diapositiva).": "20 MHz. What is the cost of a higher IF? (The IF channel filter, on the next slide.)",
+  "20 MHz: ¿qué cuesta una IF más alta? Piensa en el filtro de canal en la IF.": "20 MHz. What is the cost of a higher IF? Think about the IF channel filter.",
   "Baja f": "Lower f",
   "a 5 MHz con el filtro fijo: la imagen cae dentro de la banda.": "to 5 MHz with the fixed filter. The image falls inside the band.",
   "Sensibilidad": "Sensitivity",
