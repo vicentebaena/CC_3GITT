@@ -4,6 +4,7 @@ const byId=id=>document.getElementById(id);
 const labs={
  sens:{hash:'#sensibilidad',intro:'Sensibilidad del receptor · ejemplo DVB-T2 (NorDig)',render:()=>window.SensLab.render(),onEnter:()=>window.SensLab.reset()},
  im3:{hash:'#intermodulacion',intro:'Intermodulación de tercer orden · ejemplo BLE',render:()=>window.IM3Lab.render(),onEnter:()=>window.IM3Lab.reset()},
+ superhet:{hash:'#superheterodino',intro:'Filtro de rechazo de imagen · ejemplo radio FM',render:()=>window.SuperhetLab.render(),onEnter:()=>window.SuperhetLab.reset(),onLeave:()=>window.SuperhetLab.stop()},
  synth:{hash:'#sintetizador',intro:'Sintetizador de frecuencia · ejemplo ADF4351',render:()=>window.SynthLab.render()},
  fm:{hash:'#fm',intro:'Demodulación FM · seguimiento y recuperación del mensaje',render:()=>window.FMLab.render()},
  costas:{hash:'#costas',intro:'Recuperación de portadora BPSK · lazo de Costas',render:()=>window.CostasLab.render()},
@@ -29,6 +30,8 @@ function setSelected(tab,selected){
 
 function activate(name){
  const lab=labs[name];
+ const entering=activeName!==undefined&&activeName!==name;
+ if(entering)labs[activeName].onLeave?.();
  for(const {tab,panel,subtabs} of groups){
   const selectedTab=subtabs.find(subtab=>subtab.dataset.lab===name);
   setSelected(tab,Boolean(selectedTab));
@@ -43,7 +46,6 @@ function activate(name){
  }
  byId('labIntro').textContent=lab.intro;
  window.SynthLab.pause();
- const entering=activeName!==undefined&&activeName!==name;
  activeName=name;
  if(entering&&lab.onEnter)lab.onEnter();
  else lab.render();

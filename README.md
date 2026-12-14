@@ -13,6 +13,7 @@ Selector EN/ES arriba a la derecha. Inglés por defecto; la elección se recuerd
 El menú principal se organiza por temas:
 
 - **Figuras de mérito**: Sensibilidad (`#sensibilidad`), la pestaña inicial, e Intermodulación (`#intermodulacion`).
+- **Arquitecturas**: Superheterodino (`#superheterodino`).
 - **PLL**: Sintetizador (`#sintetizador`), Demodulador FM (`#fm`), Costas BPSK (`#costas`) y Reloj BPSK (`#clock`).
 
 ## Sintetizador ADF4351
@@ -83,6 +84,12 @@ Ejemplo BLE LE 1M de intermodulación de tercer orden, con gráficas de potencia
 
 Pruebas: `node tests/im3-model.test.cjs`.
 
+## Superheterodino
+
+Ejemplo de radio FM con oscilador local por debajo de la señal deseada. El barrido recorre 87,5–108 MHz y permite comparar el rechazo de imagen de un filtro fijo con el de uno sintonizado, y ver el nivel con el que la imagen llega a la IF. Con el filtro fijo de orden 8, la primera IF seleccionable que cumple los 60 dB de rechazo en toda la banda es 17,7 MHz.
+
+Pruebas: `node tests/superhet-model.test.cjs`.
+
 ## Modelo y límites del sintetizador
 
 Modelo lineal promediado, de segundo orden y tipo 2, con filtro PI ideal. La simulación integra mediante RK4 el error de fase en el PFD y el estado integral. Se conserva una fase incremental para evitar muestrear la portadora RF. Se reajustan las ganancias del filtro al modificar N, K_VCO, f_n o zeta para conservar la dinámica seleccionada.
@@ -111,6 +118,7 @@ Fuente: [hoja de datos ADF4351](https://www.analog.com/media/en/technical-docume
 - `app/clock-main.js`: controles y gráficos de recuperación de reloj.
 - `app/sens-model.js` y `app/sens-main.js`: modelo, controles y gráfico de Sensibilidad.
 - `app/im3-model.js` y `app/im3-main.js`: modelo, controles y gráficas de Intermodulación.
+- `app/superhet-model.js` y `app/superhet-main.js`: modelo, barrido y gráficas de Superheterodino.
 - `app/labs.js`: navegación entre laboratorios y pestañas de PLL.
 - `app/i18n.js` y `app/translations.js`: selector y catálogo ES/EN sin servicios externos.
 - `tests/model.test.cjs`: comprobaciones del modelo (`node tests/model.test.cjs`).

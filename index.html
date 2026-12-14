@@ -7,6 +7,7 @@
     <label class="language-control"><span>Idioma</span><select id="languageSelect" aria-label="Idioma de la interfaz"><option value="en" selected>EN · English</option><option value="es">ES · Español</option></select></label>
     <nav class="lab-tabs" id="labGroups" role="tablist" aria-label="Laboratorios CC">
       <a class="tab active" id="meritMenu" href="#sensibilidad" role="tab" aria-controls="meritLab" aria-selected="true">Figuras de mérito</a>
+      <a class="tab" id="architectureMenu" href="#superheterodino" role="tab" aria-controls="architectureLab" aria-selected="false" tabindex="-1">Arquitecturas</a>
       <a class="tab" id="pllMenu" href="#sintetizador" role="tab" aria-controls="pllLab" aria-selected="false" tabindex="-1">PLL</a>
     </nav>
   </div>
@@ -211,4 +212,59 @@
   </section>
 </section>
 </div>
-</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/labs.js"></script></body></html>
+<div id="architectureLab" role="tabpanel" aria-labelledby="architectureMenu" hidden>
+  <nav class="lab-tabs lab-subtabs" role="tablist" aria-label="Pestañas de Arquitecturas">
+    <button class="tab active" id="superhetTab" role="tab" aria-controls="superhetLab" aria-selected="true" data-lab="superhet">Superheterodino</button>
+  </nav>
+  <section id="superhetLab" class="lab-panel" role="tabpanel" aria-labelledby="superhetTab">
+    <section class="panel stage">
+      <h2>Espectro de RF a la entrada del mezclador</h2>
+      <canvas id="superhetRFPlot" class="superhet-plot" role="img" aria-label="Banda FM, respuesta del filtro IR, señal deseada, oscilador local e imagen"></canvas>
+    </section>
+    <div class="superhet-grid">
+      <aside class="panel controls">
+        <div class="section-title"><h2>Parámetros</h2><span>FM</span></div>
+        <div class="control sens-step"><span>f<sub>RF</sub></span><button type="button" data-superhet-step="fRF" data-direction="-1" aria-label="Reducir frecuencia de RF">−</button><output id="superhetRF"></output><button type="button" data-superhet-step="fRF" data-direction="1" aria-label="Aumentar frecuencia de RF">+</button></div>
+        <div class="control sens-step"><span>f<sub>IF</sub></span><button type="button" data-superhet-step="fIF" data-direction="-1" aria-label="Reducir frecuencia intermedia">−</button><output id="superhetIF"></output><button type="button" data-superhet-step="fIF" data-direction="1" aria-label="Aumentar frecuencia intermedia">+</button></div>
+        <div class="control sens-step"><span>Orden</span><button type="button" data-superhet-step="n" data-direction="-1" aria-label="Reducir orden del filtro">−</button><output id="superhetOrder"></output><button type="button" data-superhet-step="n" data-direction="1" aria-label="Aumentar orden del filtro">+</button></div>
+        <div class="pair">
+          <button type="button" class="secondary" id="superhetSweep">▶ Recorrer la banda</button>
+          <button type="button" class="secondary" id="superhetFilter" aria-label="Sintonizar filtro IR" aria-pressed="false">Filtro IR: fijo</button>
+          <button type="button" class="secondary" data-superhet-if="10.7">f<sub>IF</sub> = <span id="superhetIfPreset">10,7 MHz</span></button>
+          <button type="button" class="secondary" data-superhet-if="20">f<sub>IF</sub> = 20 MHz</button>
+        </div>
+      </aside>
+      <section class="panel stage">
+        <h2>Lecturas</h2>
+        <dl class="sens-readings">
+          <div><dt>f<sub>LO1</sub> = f<sub>RF</sub> − f<sub>IF</sub></dt><dd id="superhetLO"></dd></div>
+          <div><dt>f<sub>IM</sub> = f<sub>RF</sub> − 2f<sub>IF</sub></dt><dd id="superhetImage"></dd></div>
+          <div><dt>Rechazo IR</dt><dd id="superhetRejection"></dd></div>
+          <div><dt>2f<sub>IF</sub></dt><dd id="superhetSeparation"></dd></div>
+        </dl>
+        <p class="notice superhet-notice" id="superhetNotice" role="status"></p>
+      </section>
+      <section class="panel stage">
+        <h2>Salida de la IF</h2>
+        <canvas id="superhetIFPlot" class="superhet-plot" role="img" aria-label="Niveles de la señal deseada y de la imagen a la misma frecuencia intermedia"></canvas>
+      </section>
+    </div>
+    <section class="analysis-grid">
+      <article class="panel explanation">
+        <h2>Filtro de rechazo de imagen</h2>
+        <p>Al mezclar con el LO1, la señal en f<sub>RF</sub> <span>y la que haya en la frecuencia imagen,</span> f<sub>IM</sub> = f<sub>RF</sub> − 2f<sub>IF</sub>, <span>caen las dos en</span> f<sub>IF</sub>, <span>y después ningún filtro las separa. El filtro de rechazo de imagen (IR) tiene que atenuar la imagen antes del mezclador hasta que quede</span> (C/I)<sub>min</sub> <span>por debajo de la señal:</span> IRR ≥ P<sub>IM</sub> − P<sub>RF</sub> + (C/I)<sub>min</sub>. <span>Si</span> 2f<sub>IF</sub> <span>es mayor que el ancho de la banda, todas las imágenes caen fuera y se puede usar un filtro fijo, pero para que sea una alternativa razonable deben caer lejos. Si no, el filtro IR tiene que sintonizarse con el LO1.</span></p>
+      </article>
+      <article class="panel explanation">
+        <h2>Prueba en clase</h2>
+        <ol>
+          <li><span>Con f</span><sub>IF</sub> = <span>10,7 MHz y el filtro fijo, pulsa Recorrer la banda: ¿a partir de qué canal deja de bastar el filtro?</span></li>
+          <li><span>Pon f</span><sub>RF</sub> = <span>108 MHz y sube el orden del filtro fijo hasta 12: ¿lo consigues?</span></li>
+          <li>Cambia a filtro sintonizado y vuelve a recorrer la banda.</li>
+          <li><span>Vuelve al filtro fijo y pulsa</span> f<sub>IF</sub> = <span>20 MHz: ¿qué cuesta una IF más alta? (el filtro de canal en la IF, siguiente diapositiva).</span></li>
+          <li><span>Baja f</span><sub>IF</sub> <span>a 5 MHz con el filtro fijo: la imagen cae dentro de la banda.</span></li>
+        </ol>
+      </article>
+    </section>
+  </section>
+</div>
+</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/superhet-model.js"></script><script src="app/superhet-main.js"></script><script src="app/labs.js"></script></body></html>
