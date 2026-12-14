@@ -62,3 +62,19 @@
 #superhetLab ol{margin:0;padding-left:1.35rem}
 @media(max-width:950px){.superhet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.superhet-grid{grid-template-columns:minmax(0,1fr)}}
+
+.hartley-grid{grid-template-columns:minmax(0,1fr) minmax(345px,400px);margin-top:18px}
+.hartley-plot{width:100%;min-width:0;margin-top:12px;border-radius:6px}
+.hartley-phasor-stage{container-type:inline-size}
+#hartleyPhasors{height:344px}
+#hartleyCurve{height:clamp(300px,32vw,420px)}
+#hartleyLab .controls{grid-template-columns:minmax(0,1fr)}
+#hartleyLab .sens-step>span{display:block}
+#hartleyLab .hartley-exact{font-weight:700}
+#hartleyExact[data-complies=true],.hartley-notice[data-complies=true]{color:var(--cyan)}
+#hartleyExact[data-complies=false],.hartley-notice[data-complies=false]{color:#dc7896}
+.hartley-notice[data-complies=true]{border-color:var(--cyan);background:#48d6c80d}
+.hartley-notice[data-complies=false]{border-color:#dc7896;background:#dc78960e}
+#hartleyLab ol{margin:0;padding-left:1.35rem}
+@container(max-width:680px){#hartleyPhasors{height:520px}}
+@media(max-width:850px){.hartley-grid{grid-template-columns:minmax(0,1fr)}}

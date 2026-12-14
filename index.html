@@ -215,6 +215,7 @@
 <div id="architectureLab" role="tabpanel" aria-labelledby="architectureMenu" hidden>
   <nav class="lab-tabs lab-subtabs" role="tablist" aria-label="Pestañas de Arquitecturas">
     <button class="tab active" id="superhetTab" role="tab" aria-controls="superhetLab" aria-selected="true" data-lab="superhet">Superheterodino</button>
+    <button class="tab" id="hartleyTab" role="tab" aria-controls="hartleyLab" aria-selected="false" tabindex="-1" data-lab="hartley">Hartley</button>
   </nav>
   <section id="superhetLab" class="lab-panel" role="tabpanel" aria-labelledby="superhetTab">
     <section class="panel stage">
@@ -266,5 +267,50 @@
       </article>
     </section>
   </section>
+  <section id="hartleyLab" class="lab-panel" role="tabpanel" aria-labelledby="hartleyTab" hidden>
+    <section class="panel stage hartley-phasor-stage">
+      <h2>Fasores a la salida de la IF</h2>
+      <canvas id="hartleyPhasors" class="hartley-plot" role="img" aria-label="Fasores A y C de la señal deseada y de la imagen, con el residuo ampliado"></canvas>
+    </section>
+    <div class="hero-grid hartley-grid">
+      <section class="panel stage">
+        <h2>IRR frente al error de fase</h2>
+        <canvas id="hartleyCurve" class="hartley-plot" role="img" aria-label="Curva de rechazo de imagen frente al error de fase para el error de ganancia actual"></canvas>
+      </section>
+      <aside class="panel controls">
+        <div class="section-title"><h2>Parámetros</h2><span>Hartley</span></div>
+        <div class="control sens-step"><span>Error de ganancia ε</span><button type="button" data-hartley-step="gainPercent" data-direction="-1" aria-label="Reducir error de ganancia">−</button><output id="hartleyGain"></output><button type="button" data-hartley-step="gainPercent" data-direction="1" aria-label="Aumentar error de ganancia">+</button></div>
+        <div class="control sens-step"><span>Error de fase θ</span><button type="button" data-hartley-step="phaseDegrees" data-direction="-1" aria-label="Reducir error de fase">−</button><output id="hartleyPhase"></output><button type="button" data-hartley-step="phaseDegrees" data-direction="1" aria-label="Aumentar error de fase">+</button></div>
+        <div class="pair">
+          <button type="button" class="secondary" data-hartley-preset="0,0">Ideal</button>
+          <button type="button" class="secondary" data-hartley-preset="1,1">1 % · 1°</button>
+          <button type="button" class="secondary" data-hartley-preset="5,0">5 % · 0°</button>
+          <button type="button" class="secondary" data-hartley-preset=".1,.1" id="hartleyPrecision">0,1 % · 0,1°</button>
+        </div>
+        <dl class="sens-readings">
+          <div class="hartley-exact"><dt>IRR exacto</dt><dd id="hartleyExact"></dd></div>
+          <div><dt><span>IRR aproximado</span> 4/(ε² + θ²)</dt><dd id="hartleyApproximation"></dd></div>
+          <div><dt>Imagen a la salida respecto a la deseada</dt><dd id="hartleyImage"></dd></div>
+        </dl>
+        <p class="notice hartley-notice" id="hartleyNotice" role="status"></p>
+      </aside>
+    </div>
+    <section class="analysis-grid">
+      <article class="panel explanation">
+        <h2>Rechazo de imagen de Hartley</h2>
+        <p>La rama I da la deseada y la imagen con el mismo signo; la rama Q, tras los 90°, da la imagen con el signo cambiado. Al sumar, la deseada se dobla y la imagen se anula, pero solo si las dos ramas son iguales. Con un error de ganancia ε y de fase θ entre ramas, IRR ≈ 4/(ε² + θ²): sin calibrar se consiguen unos 30–40 dB. Para más hay que calibrar (ajustar ganancia y fase de una rama, o digitalizar I y Q y corregir en digital) o añadir un filtro de RF.</p>
+      </article>
+      <article class="panel explanation">
+        <h2>Prueba en clase</h2>
+        <ol>
+          <li>Pulsa 1 % · 1°: ¿cuánto rechazo queda? Compáralo con los 60 dB del ejemplo de la FM.</li>
+          <li>Con θ = 0, sube ε de 0 a 10 %: ¿qué error de ganancia basta para quedarse por debajo de 45 dB?</li>
+          <li>Con ε = 0, sube θ: ¿a partir de qué error de fase el IRR baja de 40 dB?</li>
+          <li>Pulsa 0,1 % · 0,1°: ¿qué precisión hace falta para 60 dB? ¿Es realista sin calibrar?</li>
+          <li>Mira el residuo de la imagen: ¿cambia su dirección con ε o con θ?</li>
+        </ol>
+      </article>
+    </section>
+  </section>
 </div>
-</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/superhet-model.js"></script><script src="app/superhet-main.js"></script><script src="app/labs.js"></script></body></html>
+</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/superhet-model.js"></script><script src="app/superhet-main.js"></script><script src="app/hartley-model.js"></script><script src="app/hartley-main.js"></script><script src="app/labs.js"></script></body></html>

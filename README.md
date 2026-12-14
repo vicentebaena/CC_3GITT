@@ -13,7 +13,7 @@ Selector EN/ES arriba a la derecha. Inglés por defecto; la elección se recuerd
 El menú principal se organiza por temas:
 
 - **Figuras de mérito**: Sensibilidad (`#sensibilidad`), la pestaña inicial, e Intermodulación (`#intermodulacion`).
-- **Arquitecturas**: Superheterodino (`#superheterodino`).
+- **Arquitecturas**: Superheterodino (`#superheterodino`) y Hartley (`#hartley`).
 - **PLL**: Sintetizador (`#sintetizador`), Demodulador FM (`#fm`), Costas BPSK (`#costas`) y Reloj BPSK (`#clock`).
 
 ## Sintetizador ADF4351
@@ -90,6 +90,12 @@ Ejemplo de radio FM con oscilador local por debajo de la señal deseada. El barr
 
 Pruebas: `node tests/superhet-model.test.cjs`.
 
+## Hartley
+
+Cancelación de imagen al sumar las ramas I y Q de un receptor de Hartley. Los fasores muestran el residuo ampliado, y la curva de IRR permite comparar el efecto de los errores de ganancia y fase con el mínimo de 45 dB del MAX1473 y los 60 dB exigidos en el ejemplo de FM.
+
+Pruebas: `node tests/hartley-model.test.cjs`.
+
 ## Modelo y límites del sintetizador
 
 Modelo lineal promediado, de segundo orden y tipo 2, con filtro PI ideal. La simulación integra mediante RK4 el error de fase en el PFD y el estado integral. Se conserva una fase incremental para evitar muestrear la portadora RF. Se reajustan las ganancias del filtro al modificar N, K_VCO, f_n o zeta para conservar la dinámica seleccionada.
@@ -119,6 +125,7 @@ Fuente: [hoja de datos ADF4351](https://www.analog.com/media/en/technical-docume
 - `app/sens-model.js` y `app/sens-main.js`: modelo, controles y gráfico de Sensibilidad.
 - `app/im3-model.js` y `app/im3-main.js`: modelo, controles y gráficas de Intermodulación.
 - `app/superhet-model.js` y `app/superhet-main.js`: modelo, barrido y gráficas de Superheterodino.
+- `app/hartley-model.js` y `app/hartley-main.js`: modelo, fasores y curva de rechazo de imagen de Hartley.
 - `app/labs.js`: navegación entre laboratorios y pestañas de PLL.
 - `app/i18n.js` y `app/translations.js`: selector y catálogo ES/EN sin servicios externos.
 - `tests/model.test.cjs`: comprobaciones del modelo (`node tests/model.test.cjs`).
