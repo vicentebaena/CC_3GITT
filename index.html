@@ -216,6 +216,7 @@
   <nav class="lab-tabs lab-subtabs" role="tablist" aria-label="Pestañas de Arquitecturas">
     <button class="tab active" id="superhetTab" role="tab" aria-controls="superhetLab" aria-selected="true" data-lab="superhet">Superheterodino</button>
     <button class="tab" id="hartleyTab" role="tab" aria-controls="hartleyLab" aria-selected="false" tabindex="-1" data-lab="hartley">Hartley</button>
+    <button class="tab" id="directaTab" role="tab" aria-controls="directaLab" aria-selected="false" tabindex="-1" data-lab="directa">Conversión directa</button>
   </nav>
   <section id="superhetLab" class="lab-panel" role="tabpanel" aria-labelledby="superhetTab">
     <section class="panel stage">
@@ -312,5 +313,58 @@
       </article>
     </section>
   </section>
+  <section id="directaLab" class="lab-panel" role="tabpanel" aria-labelledby="directaTab" hidden>
+    <div class="directa-grid">
+      <section class="panel stage">
+        <h2>Constelación a la salida I/Q</h2>
+        <figure>
+          <canvas id="directaConstellation" class="directa-plot" role="img" aria-label="Constelaciones ideal y recibida en los ejes I y Q"></canvas>
+          <figcaption>16-QAM: ideales (gris), recibidos (granate)</figcaption>
+        </figure>
+      </section>
+      <div class="directa-column">
+        <section class="panel stage">
+          <h2>EVM</h2>
+          <canvas id="directaEvm" class="directa-plot" role="img" aria-label="EVM por desapareamiento I/Q, continua y total, con referencias de LTE"></canvas>
+          <small>Límites de EVM de LTE (3GPP TS 36.101, transmisor del móvil), como referencia de lo que tolera cada modulación.</small>
+        </section>
+        <aside class="panel controls">
+          <div class="section-title"><h2>Parámetros</h2><span>16-QAM</span></div>
+          <div class="control sens-step"><span>Error de ganancia ε</span><button type="button" data-directa-step="gainPercent" data-direction="-1" aria-label="Reducir error de ganancia">−</button><output id="directaGain"></output><button type="button" data-directa-step="gainPercent" data-direction="1" aria-label="Aumentar error de ganancia">+</button></div>
+          <div class="control sens-step"><span>Error de fase θ</span><button type="button" data-directa-step="phaseDegrees" data-direction="-1" aria-label="Reducir error de fase">−</button><output id="directaPhase"></output><button type="button" data-directa-step="phaseDegrees" data-direction="1" aria-label="Aumentar error de fase">+</button></div>
+          <div class="control sens-step"><span>Continua (/ valor eficaz)</span><button type="button" data-directa-step="dcPercent" data-direction="-1" aria-label="Reducir continua">−</button><output id="directaDc"></output><button type="button" data-directa-step="dcPercent" data-direction="1" aria-label="Aumentar continua">+</button></div>
+          <div class="pair">
+            <button type="button" class="secondary" data-directa-preset="0,0,0">Ideal</button>
+            <button type="button" class="secondary" data-directa-preset="1,1,0">1 % · 1°</button>
+            <button type="button" class="secondary" data-directa-preset="10,10,0">10 % · 10°</button>
+            <button type="button" class="secondary" data-directa-preset="0,0,20">Continua 20 %</button>
+          </div>
+          <button type="button" class="secondary" id="directaSubtract" aria-pressed="false">Restar la continua</button>
+          <dl class="sens-readings">
+            <div class="directa-total"><dt>EVM</dt><dd id="directaTotal"></dd></div>
+            <div><dt>EVM (dB)</dt><dd id="directaDb"></dd></div>
+            <div><dt>IRR de las ramas</dt><dd id="directaIrr"></dd></div>
+          </dl>
+          <p class="notice directa-notice" id="directaNotice" role="status"></p>
+        </aside>
+      </div>
+    </div>
+    <section class="analysis-grid">
+      <article class="panel explanation">
+        <h2>Conversión directa: I/Q y continua</h2>
+        <p>En QAM u OFDM la información va en I y en Q, y el receptor de conversión directa las recupera con dos mezcladores, con el LO en cuadratura. Si las ramas no son iguales (ε, θ), la constelación se estira y se inclina: es la misma fórmula del IRR del Hartley, y la EVM vale 1/√IRR (1 % y 1° → 1 %). Además, el LO se cuela a la entrada y se mezcla consigo mismo: aparece una continua justo encima de la señal, que desplaza toda la constelación. Se quita con acoplo en alterna (si la señal no usa la continua, por ejemplo, cuando se deja libre la subportadora central) o midiéndola y restándola (calibración).</p>
+      </article>
+      <article class="panel explanation">
+        <h2>Prueba en clase</h2>
+        <ol>
+          <li>Pulsa 1 % · 1°: ¿qué EVM queda? ¿Vale para 256-QAM?</li>
+          <li>Con θ = 0, sube ε: ¿a partir de qué error de ganancia deja de valer para 64-QAM?</li>
+          <li>Pulsa 10 % · 10°: ¿cómo se deforma la constelación? Compara el IRR de las ramas con el del Hartley.</li>
+          <li>Pulsa Continua 20 %: ¿qué le pasa a la constelación? Pulsa Restar la continua.</li>
+          <li>Con ε = 2 % y θ = 2°, sube la continua: ¿qué domina la EVM, el desapareamiento o la continua?</li>
+        </ol>
+      </article>
+    </section>
+  </section>
 </div>
-</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/superhet-model.js"></script><script src="app/superhet-main.js"></script><script src="app/hartley-model.js"></script><script src="app/hartley-main.js"></script><script src="app/labs.js"></script></body></html>
+</main><script src="app/translations.js"></script><script src="app/i18n.js"></script><script src="app/model.js"></script><script src="app/main.js"></script><script src="app/fm-model.js"></script><script src="app/fm-main.js"></script><script src="app/costas-model.js"></script><script src="app/costas-main.js"></script><script src="app/clock-model.js"></script><script src="app/clock-main.js"></script><script src="app/sens-model.js"></script><script src="app/sens-main.js"></script><script src="app/im3-model.js"></script><script src="app/im3-main.js"></script><script src="app/superhet-model.js"></script><script src="app/superhet-main.js"></script><script src="app/hartley-model.js"></script><script src="app/hartley-main.js"></script><script src="app/directa-model.js"></script><script src="app/directa-main.js"></script><script src="app/labs.js"></script></body></html>

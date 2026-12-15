@@ -78,3 +78,21 @@
 #hartleyLab ol{margin:0;padding-left:1.35rem}
 @container(max-width:680px){#hartleyPhasors{height:520px}}
 @media(max-width:850px){.hartley-grid{grid-template-columns:minmax(0,1fr)}}
+
+.directa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.directa-column{display:grid;min-width:0;gap:18px}
+.directa-plot{width:100%;min-width:0;border-radius:6px;margin-block:12px}
+#directaConstellation{height:auto;aspect-ratio:1}
+#directaEvm{height:270px}
+#directaLab .controls{grid-template-columns:minmax(0,1fr)}
+#directaLab figure,#directaLab ol{margin:0}
+#directaLab figcaption{font-size:.85rem;color:var(--muted)}
+#directaLab ol{padding-left:1.35rem}
+#directaLab .sens-step>span{display:block}
+#directaSubtract[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan);background:#48d6c81a}
+.directa-total{font-weight:700}
+#directaTotal[data-complies=true],.directa-notice[data-complies=true]{color:var(--cyan)}
+#directaTotal[data-complies=false],.directa-notice[data-complies=false]{color:#dc7896}
+.directa-notice[data-complies=true]{border-color:var(--cyan);background:#48d6c80d}
+.directa-notice[data-complies=false]{border-color:#dc7896;background:#dc78960e}
+@media(max-width:800px){.directa-grid{grid-template-columns:minmax(0,1fr)}}
