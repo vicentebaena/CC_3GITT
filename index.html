@@ -352,7 +352,7 @@
     <section class="analysis-grid">
       <article class="panel explanation">
         <h2>Conversión directa: I/Q y continua</h2>
-        <p>En QAM u OFDM la información va en I y en Q, y el receptor de conversión directa las recupera con dos mezcladores, con el LO en cuadratura. Si las ramas no son iguales (ε, θ), la constelación se estira y se inclina: es la misma fórmula del IRR del Hartley, y la EVM vale 1/√IRR (1 % y 1° → 1 %). Además, el LO se cuela a la entrada y se mezcla consigo mismo: aparece una continua justo encima de la señal, que desplaza toda la constelación. Se quita con acoplo en alterna (si la señal no usa la continua, por ejemplo, cuando se deja libre la subportadora central) o midiéndola y restándola (calibración).</p>
+        <p>En QAM u OFDM la información va en I y en Q, y el receptor de conversión directa las recupera con dos mezcladores, con el LO en cuadratura. Si las ramas no son iguales (ε, θ), la constelación se estira y se inclina: es la misma fórmula del IRR del Hartley, y la EVM vale 1/√IRR (1 % y 1° → 1 %). Además, el LO se cuela a la entrada del LNA o al puerto de RF del mezclador y se mezcla consigo mismo: aparece una continua justo encima de la señal, que desplaza toda la constelación. Lo habitual es medirla y restarla con un DAC (calibración); el acoplo en alterna se usa poco, porque exige condensadores enormes y responde despacio.</p>
       </article>
       <article class="panel explanation">
         <h2>Prueba en clase</h2>
